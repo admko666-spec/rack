@@ -15,17 +15,19 @@
 :root{
   --bg:#0d1117; --panel:#161b22; --panel2:#1c232c; --line:#2b3440; --text:#e6edf3; --muted:#8b98a7;
   --accent:#3b82f6; --ok:#22c55e; --warn:#f59e0b; --danger:#ef4444; --sfp:#a855f7;
-  --rail:#3a4350;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+body.vpmode{overflow:hidden;height:100%;overscroll-behavior:none}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-header.top{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.95);backdrop-filter:blur(6px);
-  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;min-height:54px}
-header.top h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.iconbtn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 11px;line-height:1}
+header.top{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.96);
+  border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 12px 8px;display:flex;align-items:center;gap:8px;min-height:50px}
+header.top h1{font-size:17px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 11px;line-height:1;white-space:nowrap}
+.iconbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
 main{padding:14px;max-width:900px;margin:0 auto}
 .btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
@@ -35,78 +37,98 @@ main{padding:14px;max-width:900px;margin:0 auto}
 .muted{color:var(--muted)}
 .small{font-size:13px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
-.rackitem{display:flex;align-items:center;gap:12px}
+.rackitem{display:flex;align-items:center;gap:12px;cursor:pointer}
 .rackitem .ic{width:42px;height:42px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;font-size:20px;flex:none}
 .rackitem .t{flex:1;min-width:0}
 .rackitem b{display:block;font-size:16px}
+.rowtitle{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:16px 2px 6px}
 .empty{text-align:center;color:var(--muted);padding:40px 10px}
 input.search{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px}
 
-/* tabs */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);border-top:1px solid var(--line);
   display:flex;padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs button{flex:1;background:none;border:0;padding:9px 0 10px;color:var(--muted);font-size:12px}
-nav.tabs button span{display:block;font-size:20px;line-height:1.2}
+nav.tabs button{flex:1;background:none;border:0;padding:7px 0 8px;color:var(--muted);font-size:11px}
+nav.tabs button span{display:block;font-size:19px;line-height:1.25}
 nav.tabs button.on{color:var(--accent)}
 
-/* rack */
-.rack{background:#0a0e13;border:2px solid var(--rail);border-radius:10px;padding:6px 0;position:relative}
-.u-row{display:flex;align-items:stretch;min-height:22px}
-.u-num{width:34px;flex:none;color:#5b6675;font-size:10px;text-align:center;border-right:2px solid var(--rail);display:flex;flex-direction:column;justify-content:space-between;padding:2px 0;font-variant-numeric:tabular-nums}
-.u-num.r{border-right:0;border-left:2px solid var(--rail)}
-.u-body{flex:1;min-width:0;padding:3px 6px}
-.u-free{border:1px dashed #263040;border-radius:6px;color:#4d5867;font-size:12px;display:flex;align-items:center;justify-content:space-between;padding:2px 8px;height:100%;min-height:20px;background:none;width:100%;text-align:left}
-.u-free:hover{border-color:var(--accent);color:var(--accent)}
-.dev{background:linear-gradient(#202833,#1a212a);border:1px solid #33404f;border-radius:6px;padding:6px 8px 8px}
-.dev.t-patchpanel{background:linear-gradient(#1d232b,#171c22)}
-.dev.t-switch{border-left:4px solid var(--accent)}
-.dev.t-router{border-left:4px solid var(--warn)}
-.dev.t-server{border-left:4px solid var(--ok)}
-.dev.t-firewall{border-left:4px solid var(--danger)}
-.dev.t-patchpanel{border-left:4px solid #94a3b8}
-.dev.t-other,.dev.t-ups{border-left:4px solid #64748b}
-.devhead{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:0 0 6px;text-align:left}
-.devhead b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.devhead .ip{white-space:nowrap}
-@media(max-width:480px){.devhead .badge{display:none}}
-.ptable{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
-.ptable td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-.ptable td:first-child{white-space:nowrap;width:1%}
-.ptable tr{cursor:pointer}
-.devhead .ip{font-size:12px;color:#7dd3fc;font-family:ui-monospace,monospace}
-.devhead .sp{flex:1}
-.badge{font-size:10px;text-transform:uppercase;letter-spacing:.04em;background:#273140;color:#a9b4c2;border-radius:5px;padding:2px 6px;flex:none}
-.ports{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;max-width:520px}
-.ports + .ports{margin-top:5px}
-.port{height:26px;min-width:0;border-radius:4px;border:1px solid #3a4553;background:#0f141a;color:#8b98a7;font-size:11px;padding:0;font-variant-numeric:tabular-nums;position:relative}
-.port.sfp{border-color:#5b3a7a;color:#c4a5e8;border-radius:2px 2px 8px 8px}
-.port.linked{background:#14532d;border-color:var(--ok);color:#dcfce7}
-.port.sfp.linked{background:#3b1d5c;border-color:var(--sfp);color:#f3e8ff}
-.port.hasinfo::after{content:"";position:absolute;top:2px;right:2px;width:4px;height:4px;border-radius:50%;background:var(--warn)}
-.port.sel{background:var(--warn)!important;border-color:#fff!important;color:#111!important;font-weight:700}
-.port.hl{outline:3px solid #facc15;outline-offset:1px;animation:pulse 1s ease-in-out 4}
-.port.peer{outline:3px solid #fb923c;outline-offset:1px}
+/* ===== viewport (zoom / pan) ===== */
+#vp{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:
+  radial-gradient(circle at 1px 1px,#1a212b 1px,transparent 0) 0 0/22px 22px, #0b0f14;cursor:grab}
+#vp:active{cursor:grabbing}
+.world{position:absolute;left:0;top:0;transform-origin:0 0}
+.vpctl{position:absolute;right:10px;bottom:12px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.vpctl button{width:42px;height:42px;border-radius:12px;background:rgba(28,35,44,.92);border:1px solid var(--line);font-size:18px;display:grid;place-items:center;padding:0}
+.vpctl button.on{background:var(--accent);border-color:var(--accent)}
+.vphint{position:absolute;left:10px;bottom:12px;font-size:11px;transition:opacity .4s;color:#5b6675;pointer-events:none;max-width:60%}
+
+/* world objects: 1px = 1mm */
+.rk{position:absolute;background:linear-gradient(90deg,#191e25,#20262e 50%,#191e25);border-radius:5px;box-shadow:0 0 0 2px #2c3540,0 12px 30px rgba(0,0,0,.5)}
+.rk-name{position:absolute;left:-40px;right:-40px;top:-62px;text-align:center;font-size:36px;font-weight:700;color:#e6edf3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;line-height:42px}
+.rk-sub{position:absolute;left:0;right:0;top:-20px;text-align:center;font-size:14px;color:#6b7785;white-space:nowrap}
+.rk-foot{position:absolute;bottom:-10px;width:40px;height:10px;background:#2a313a;border-radius:0 0 3px 3px}
+.row-name{position:absolute;font-size:64px;font-weight:800;color:#3a4756;white-space:nowrap}
+.post{position:absolute;width:58.7px;background:#14181e;border-left:1px solid #262d36;border-right:1px solid #262d36}
+.un{position:absolute;left:0;right:0;font-size:10px;color:#56616f;display:flex;align-items:center;justify-content:center;border-top:0.5px solid #20262e;font-variant-numeric:tabular-nums}
+.un::before,.un::after{content:"";position:absolute;right:8px;width:4px;height:4px;background:#05070a;border-radius:1px;top:20%}
+.un::after{top:auto;bottom:20%}
+.post.r .un::before,.post.r .un::after{right:auto;left:8px}
+.opening{position:absolute;background:#06080b}
+.free{position:absolute;left:3px;right:3px;border:1px dashed #222b36;border-radius:2px;color:#36414e;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.free:hover{border-color:var(--accent);color:var(--accent)}
+.d{position:absolute;left:0;width:482.6px;border-radius:1.5px;background:linear-gradient(#2c3440,#202731);box-shadow:inset 0 0 0 .7px #46525f, inset 0 1px 0 #3d4855;cursor:pointer}
+.d.t-patchpanel{background:linear-gradient(#262b31,#1b1f24)}
+.d.t-server{background:repeating-linear-gradient(90deg,#222a34 0 3px,#1c232c 3px 5px)}
+.d.t-ups{background:linear-gradient(#20242a,#16191d)}
+.ear{position:absolute;top:0;bottom:0;width:16px;background:#3a4452;border-radius:1px}
+.ear::before{content:"";position:absolute;left:5px;top:50%;margin-top:-3px;width:6px;height:6px;border-radius:50%;background:radial-gradient(#9aa5b1 30%,#555f6b 60%)}
+.ear.l{left:0}.ear.r{right:0}
+.t-switch .ear{background:#2a4a7c}.t-router .ear{background:#7a5a1e}.t-firewall .ear{background:#7a2626}
+.t-server .ear{background:#1f6040}.t-patchpanel .ear{background:#4b5563}.t-ups .ear{background:#3f3f46}
+.lbl{position:absolute;left:20px;top:0;bottom:0;width:76px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;line-height:1.15;pointer-events:none}
+.lbl b{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e6edf3}
+.lbl span{font-size:6.5px;color:#7dd3fc;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;overflow:hidden}
+.lbl i{font-style:normal;font-size:5.5px;color:#7b8796;white-space:nowrap;overflow:hidden}
+.led{position:absolute;right:20px;top:4px;width:2.2px;height:2.2px;border-radius:50%;background:#22c55e;box-shadow:0 0 3px #22c55e}
+.p{position:absolute;background:#04060a;border:.7px solid #5d6a7c;border-radius:1px;color:#8391a3;font-size:4.6px;line-height:1;
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:.8px;cursor:pointer;font-variant-numeric:tabular-nums}
+.p.rj::before{content:"";position:absolute;top:-.1px;left:33%;width:34%;height:1.4px;background:#5d6a7c}
+.p.up{border-color:#8d9a5a}.p.up::before{background:#8d9a5a}
+.p.sfp{border-color:#8f72bd;background:#0c0912;color:#c8aef0;border-radius:.6px;align-items:center;padding:0}
+.p.on{background:#166534;border-color:#4ade80;color:#ecfdf5}
+.p.on::before{background:#4ade80}
+.p.sfp.on{background:#5b21b6;border-color:#c084fc}
+.p.info::after{content:"";position:absolute;top:1px;right:1px;width:1.8px;height:1.8px;border-radius:50%;background:var(--warn)}
+.p.sel{background:#f59e0b!important;border-color:#fff!important;color:#111!important;font-weight:700}
+.p.hl{outline:2px solid #facc15;outline-offset:.8px;animation:pulse 1s ease-in-out 5;z-index:2}
+.p.peer{outline:2px solid #fb923c;outline-offset:.8px;z-index:2}
 @keyframes pulse{50%{outline-color:transparent}}
-.devnote{font-size:12px;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cables{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.unpl-title{position:absolute;font-size:16px;font-weight:700;color:#6b7785;white-space:nowrap}
+
+/* front panel in sheet */
+.fpwrap{overflow-x:auto;overflow-y:hidden;margin:4px -16px 10px;padding:6px 16px 10px;-webkit-overflow-scrolling:touch}
+.fp{position:relative}
+.fp > .d{position:absolute;left:0;top:0;transform-origin:0 0;cursor:default}
 
 /* linking banner */
-.linkbar{position:sticky;top:54px;z-index:19;background:var(--warn);color:#111;padding:9px 14px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.linkbar{position:sticky;top:50px;z-index:19;background:var(--warn);color:#111;padding:8px 12px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px}
 .linkbar span{flex:1}
 .linkbar button{background:#111;color:#fff;border:0;border-radius:8px;padding:6px 10px}
 
 /* sheet */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--panel);border:1px solid var(--line);border-radius:18px 18px 0 0;width:100%;max-width:620px;max-height:88vh;overflow:auto;
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:18px 18px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;
   padding:16px 16px calc(18px + env(safe-area-inset-bottom));animation:up .18s ease-out}
-@media(min-width:700px){.overlay{align-items:center}.sheet{border-radius:18px}}
+@media(min-width:760px){.overlay{align-items:center}.sheet{border-radius:18px}}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
-.sheet h2{margin:0 0 12px;font-size:18px;display:flex;align-items:center;gap:8px}
+.sheet h2{margin:0 0 10px;font-size:18px;display:flex;align-items:center;gap:8px}
 .sheet h2 .x{margin-left:auto}
 label.f{display:block;margin-bottom:10px;font-size:13px;color:var(--muted)}
 label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 10px;color:var(--text);font-size:15px}
-label.f textarea{min-height:70px;resize:vertical}
+label.f textarea{min-height:64px;resize:vertical}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-bottom:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin-bottom:12px}
 .kv dt{color:var(--muted)}
 .kv dd{margin:0;word-break:break-word}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
@@ -114,12 +136,15 @@ label.f textarea{min-height:70px;resize:vertical}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .actions .btn{flex:1}
 .peerbox{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.hintbox{background:#3a2a06;border:1px solid var(--warn);color:#fde68a;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:13px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid #5d6a7c;background:#04060a}
 
-/* links table */
-.ltable{width:100%;border-collapse:collapse;font-size:14px}
-.ltable th{text-align:left;color:var(--muted);font-weight:500;font-size:12px;padding:6px 6px;border-bottom:1px solid var(--line)}
-.ltable td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-.ltable tr.click{cursor:pointer}
+.ltable,.ptable{width:100%;border-collapse:collapse;font-size:14px}
+.ltable th{text-align:left;color:var(--muted);font-weight:500;font-size:12px;padding:6px;border-bottom:1px solid var(--line)}
+.ltable td,.ptable td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.ptable td:first-child{white-space:nowrap;width:1%}
+.ptable tr,.ltable tr.click{cursor:pointer}
 .ltable tr.click:hover td{background:var(--panel)}
 .ep b{display:block}
 .ep .muted{font-size:12px}
@@ -127,12 +152,10 @@ label.f textarea{min-height:70px;resize:vertical}
 @media(max-width:560px){
   .ltable thead{display:none}
   .ltable tr{display:grid;grid-template-columns:1fr 22px 1fr;border-bottom:1px solid var(--line);padding:6px 0}
-  .ltable td{border:0;padding:4px 4px}
+  .ltable td{border:0;padding:4px}
   .ltable td.extra{grid-column:1/-1;padding-top:0}
 }
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#e6edf3;color:#111;padding:9px 16px;border-radius:20px;z-index:60;font-size:14px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.4)}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0 0}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid #3a4553;background:#0f141a}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#e6edf3;color:#111;padding:9px 16px;border-radius:20px;z-index:60;font-size:14px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.4);max-width:90vw;text-align:center}
 .sres{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px}
 </style>
 </head>
@@ -140,6 +163,7 @@ label.f textarea{min-height:70px;resize:vertical}
 <div id="app"></div>
 <nav class="tabs" id="tabs">
   <button data-act="tab" data-tab="racks"><span>🗄️</span>Racky</button>
+  <button data-act="tab" data-tab="map"><span>🗺️</span>Mapa</button>
   <button data-act="tab" data-tab="links"><span>🔗</span>Prepojenia</button>
   <button data-act="tab" data-tab="settings"><span>⚙️</span>Nastavenia</button>
 </nav>
@@ -147,39 +171,53 @@ label.f textarea{min-height:70px;resize:vertical}
 
 <script>
 "use strict";
+/* ================= CONSTANTS (mm) ================= */
+const UH = 44.45, RW = 600, POST = 58.7, OPW = 482.6, TOPF = 34, BOTF = 34, EAR = 16, LBLW = 80;
+const KIND = {
+  rj:  {pw:11.6, ph:9.6, px:13.2, py:12.2, block:6},
+  up:  {pw:11.6, ph:9.6, px:13.2, py:12.2, block:0},
+  sfp: {pw:13.2, ph:8.4, px:14.6, py:10.8, block:0},
+};
+const TYPES = {
+  patchpanel:{n:"Patch panel", ic:"🔌", rj:24, up:0, sfp:0, u:1},
+  switch:{n:"Switch", ic:"🔀", rj:24, up:0, sfp:4, u:1},
+  router:{n:"Router", ic:"📡", rj:4, up:0, sfp:2, u:1},
+  firewall:{n:"Firewall", ic:"🛡️", rj:8, up:0, sfp:2, u:1},
+  server:{n:"Server", ic:"🖥️", rj:2, up:0, sfp:0, u:2},
+  ups:{n:"UPS", ic:"🔋", rj:1, up:0, sfp:0, u:2},
+  other:{n:"Iné", ic:"📦", rj:0, up:0, sfp:0, u:1},
+};
+const LAYOUTS = {auto:"Automaticky", "1":"1 rad (1, 2, 3 …)", oe:"2 rady – nepárne hore, párne dole", rows:"2 rady – po radoch (1–12 / 13–24)"};
+
 /* ================= DATA ================= */
 const KEY = "racky-data-v1";
-const TYPES = {
-  patchpanel:{n:"Patch panel", ic:"🔌", rj:24, sfp:0, u:1},
-  switch:{n:"Switch", ic:"🔀", rj:24, sfp:4, u:1},
-  router:{n:"Router", ic:"📡", rj:4, sfp:2, u:1},
-  firewall:{n:"Firewall", ic:"🛡️", rj:8, sfp:2, u:1},
-  server:{n:"Server", ic:"🖥️", rj:2, sfp:0, u:2},
-  ups:{n:"UPS", ic:"🔋", rj:1, sfp:0, u:2},
-  other:{n:"Iné", ic:"📦", rj:0, sfp:0, u:1},
-};
 let db = load();
-const ui = { tab:"racks", rackId:null, linkFrom:null, hl:null, q:"", lq:"" };
+const ui = { tab:"racks", rackId:null, linkFrom:null, hl:null, q:"", lq:"", vt:{}, cables:false, _last:"racks" };
 
 function load(){
   try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d && d.racks) return fix(d); }catch(e){}
   return { racks:[], devices:[], links:[] };
 }
-function fix(d){ d.devices = d.devices||[]; d.links = d.links||[]; d.devices.forEach(x=>{x.portMeta = x.portMeta||{};}); return d; }
-function save(){
-  try{ localStorage.setItem(KEY, JSON.stringify(db)); }
-  catch(e){ alert("Nepodarilo sa uložiť dáta: "+e.message); }
+function fix(d){
+  d.devices = d.devices||[]; d.links = d.links||[];
+  d.racks.forEach((r,i)=>{ r.row = r.row||"Rad 1"; if(r.order==null) r.order = i+1; r.height = +r.height||42; });
+  d.devices.forEach(x=>{ x.portMeta = x.portMeta||{}; x.up = +x.up||0; x.rj=+x.rj||0; x.sfp=+x.sfp||0; x.layout = x.layout||"auto"; x.uSize=+x.uSize||1; });
+  return d;
 }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch(e){ alert("Nepodarilo sa uložiť dáta: "+e.message); } }
 const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rack = id => db.racks.find(r=>r.id===id);
 const dev = id => db.devices.find(d=>d.id===id);
 const devsIn = rid => db.devices.filter(d=>d.rackId===rid);
-
-/* port key = deviceId|p12  or deviceId|s2 */
 const pk = (did,pid) => did+"|"+pid;
 const splitPk = k => { const i=k.indexOf("|"); return [k.slice(0,i), k.slice(i+1)]; };
-function portLabel(pid, short){ const n = pid.slice(1); return pid[0]==="s" ? (short?"S"+n:"SFP "+n) : (short?n:"port "+n); }
+function portLabel(pid, short){
+  const n = pid.slice(1);
+  if(pid[0]==="s") return short ? "S"+n : "SFP "+n;
+  if(pid[0]==="u") return short ? "U"+n : "uplink "+n;
+  return short ? n : "port "+n;
+}
 function linkOf(k){ return db.links.find(l=>l.a===k||l.b===k); }
 function peerOf(k){ const l=linkOf(k); return l ? (l.a===k?l.b:l.a) : null; }
 function portName(k, withRack=true){
@@ -187,45 +225,289 @@ function portName(k, withRack=true){
   const r = rack(d.rackId);
   return (withRack && r ? r.name+" · " : "") + d.name + " · " + portLabel(pid);
 }
-function portExists(d, pid){ const n=+pid.slice(1); return pid[0]==="s" ? n>=1&&n<=d.sfp : n>=1&&n<=d.rj; }
+function portExists(d, pid){ const n=+pid.slice(1); const max = pid[0]==="s"?d.sfp: pid[0]==="u"?d.up : d.rj; return n>=1 && n<=max; }
+function allPids(d){ const a=[]; for(let i=1;i<=d.rj;i++)a.push("p"+i); for(let i=1;i<=d.up;i++)a.push("u"+i); for(let i=1;i<=d.sfp;i++)a.push("s"+i); return a; }
 function parseVlans(s){ return String(s||"").split(/[,;\s]+/).map(x=>x.trim()).filter(Boolean); }
+const isPlaced = (d,r) => r && d.uPos>=1 && d.uPos+d.uSize-1 <= r.height;
+
+/* ================= DEVICE FRONT LAYOUT ================= */
+function rjMode(d){
+  let m = d.layout||"auto";
+  if(m==="auto"){ if(d.type==="patchpanel") m = d.rj<=24 ? "1" : "rows"; else m = d.rj<=8 ? "1" : "oe"; }
+  return m;
+}
+function grid(n, prefix, mode, kind){
+  if(!n) return null;
+  const cells=[]; let rows, cols;
+  if(mode==="1"){ rows=1; cols=n; for(let i=0;i<n;i++) cells.push({pid:prefix+(i+1), c:i, r:0}); }
+  else if(mode==="oe"){ rows=n>=2?2:1; cols=Math.ceil(n/rows); for(let i=0;i<n;i++) cells.push({pid:prefix+(i+1), c:rows===2?Math.floor(i/2):i, r:rows===2?i%2:0}); }
+  else { rows = n<2?1 : n>48 ? Math.ceil(n/24) : 2; cols=Math.ceil(n/rows); for(let i=0;i<n;i++) cells.push({pid:prefix+(i+1), c:i%cols, r:Math.floor(i/cols)}); }
+  const K = KIND[kind];
+  const gx = c => c*K.px + (K.block? Math.floor(c/K.block)*4 : 0);
+  return { cells, rows, cols, kind, gx, w: gx(cols-1)+K.pw, h: (rows-1)*K.py + K.ph };
+}
+function devLayout(d){
+  const H = d.uSize*UH - 0.8;
+  const m = rjMode(d);
+  const gs = [ grid(d.rj,"p",m,"rj"), grid(d.up,"u",d.up<=2&&m==="1"?"1":"oe","up"), grid(d.sfp,"s",d.sfp<=2&&m==="1"?"1":"oe","sfp") ].filter(Boolean);
+  const GAP = 9;
+  const total = gs.reduce((s,g)=>s+g.w,0) + GAP*Math.max(0,gs.length-1);
+  const avail = OPW - 2*EAR - LBLW - 8;
+  const gh = Math.max(0,...gs.map(g=>g.h));
+  const k = Math.min(1, total? avail/total : 1, gh? (H-5)/gh : 1);
+  let x = EAR + LBLW + 2 + (d.type==="patchpanel" ? Math.max(0,(avail - total*k)/2) : 0);
+  const ports = [];
+  for(const g of gs){
+    const K = KIND[g.kind]; const y0 = (H - g.h*k)/2;
+    for(const c of g.cells) ports.push({pid:c.pid, kind:g.kind, x:x+g.gx(c.c)*k, y:y0+c.r*K.py*k, w:K.pw*k, h:K.ph*k});
+    x += (g.w + GAP)*k;
+  }
+  return {H, ports, k};
+}
+function devHTML(d, x, y, pos, extra=""){
+  const t = TYPES[d.type]||TYPES.other; const L = devLayout(d);
+  const hlPeer = ui.hl ? peerOf(ui.hl) : null;
+  let h = `<div class="d t-${d.type}" ${extra?"":`data-act="dev" data-id="${d.id}"`} style="left:${x}px;top:${y}px;height:${L.H}px;${extra}">
+    <div class="ear l"></div><div class="ear r"></div>${d.type!=="patchpanel"&&d.type!=="other"?'<div class="led"></div>':""}
+    <div class="lbl"><b>${esc(d.name)}</b>${d.ip?`<span>${esc(d.ip)}</span>`:""}${d.model?`<i>${esc(d.model)}</i>`:""}</div>`;
+  for(const p of L.ports){
+    const k = pk(d.id,p.pid); const l = linkOf(k); const m = d.portMeta[p.pid];
+    let c = "p "+p.kind; if(l) c+=" on"; if(m&&(m.desc||m.vlan)) c+=" info";
+    if(ui.linkFrom===k) c+=" sel"; if(ui.hl===k) c+=" hl"; if(hlPeer===k) c+=" peer";
+    const tip = portLabel(p.pid)+": "+(l? "→ "+portName(l.a===k?l.b:l.a) : "voľný") + (m&&m.desc?" | "+m.desc:"") + (m&&m.vlan?" | VLAN "+m.vlan:"");
+    const fs = Math.min(4.6, p.h*0.5);
+    h += `<div class="${c}" data-act="port" data-k="${k}" title="${esc(tip)}" style="left:${p.x.toFixed(2)}px;top:${p.y.toFixed(2)}px;width:${p.w.toFixed(2)}px;height:${p.h.toFixed(2)}px;font-size:${fs.toFixed(2)}px">${portLabel(p.pid,true)}</div>`;
+    if(pos) pos[k] = {x:x+p.x+p.w/2, y:y+p.y+p.h/2, kind:p.kind};
+  }
+  return h + `</div>`;
+}
+
+/* ================= RACK DRAWING ================= */
+function rackHeight(r){ return TOPF + r.height*UH + BOTF; }
+function rackHTML(r, X, Y, pos, opts={}){
+  const ds = devsIn(r.id); const H = rackHeight(r); const ih = r.height*UH;
+  let h = `<div class="rk" style="left:${X}px;top:${Y}px;width:${RW}px;height:${H}px">
+    <div class="rk-name" data-act="openRack" data-id="${r.id}">${esc(r.name)}</div>
+    <div class="rk-sub">${esc(r.location||"")}${r.location?" · ":""}${r.height}U</div>
+    <div class="rk-foot" style="left:20px"></div><div class="rk-foot" style="right:20px"></div>`;
+  for(const side of ["l","r"]){
+    h += `<div class="post ${side}" style="left:${side==="l"?0:RW-POST}px;top:${TOPF}px;height:${ih}px">`;
+    for(let u=r.height; u>=1; u--) h += `<div class="un" style="top:${(r.height-u)*UH}px;height:${UH}px">${u}</div>`;
+    h += `</div>`;
+  }
+  h += `<div class="opening" style="left:${POST}px;top:${TOPF}px;width:${OPW}px;height:${ih}px">`;
+  const placed = ds.filter(d=>isPlaced(d,r));
+  const occ = new Set(); placed.forEach(d=>{ for(let u=d.uPos;u<d.uPos+d.uSize;u++) occ.add(u); });
+  // free runs
+  let u = r.height;
+  while(u>=1){
+    if(occ.has(u)){ u--; continue; }
+    let lo=u; while(lo-1>=1 && !occ.has(lo-1)) lo--;
+    const n=u-lo+1;
+    h += `<div class="free" data-act="freeU" data-rack="${r.id}" data-lo="${lo}" data-hi="${u}" style="top:${(r.height-u)*UH+1.5}px;height:${n*UH-3}px">${n>1?`U${lo}–U${u} · `:`U${u} · `}voľné ＋</div>`;
+    u = lo-1;
+  }
+  h += `</div>`;
+  for(const d of placed){
+    const top = TOPF + (r.height-(d.uPos+d.uSize-1))*UH + 0.4;
+    h += devHTML(d, POST, top, pos ? new Proxy({}, {set:(o,k,v)=>{pos[k]={x:v.x+X, y:v.y+Y, kind:v.kind}; return true;}}) : null);
+  }
+  h += `</div>`;
+  // fix: devices were appended inside rk; positions relative to rk
+  let extra = "", unH = 0;
+  const unplaced = ds.filter(d=>!isPlaced(d,r));
+  if(opts.unplaced && unplaced.length){
+    const ux = X + RW + 60; let uy = Y + TOPF;
+    extra += `<div class="unpl-title" style="left:${ux}px;top:${uy-26}px">Bez pozície v racku</div>`;
+    for(const d of unplaced){
+      const L = devLayout(d);
+      extra += `<div style="position:absolute;left:${ux}px;top:${uy}px">${devHTML(d,0,0, pos ? new Proxy({}, {set:(o,k,v)=>{pos[k]={x:v.x+ux, y:v.y+uy, kind:v.kind}; return true;}}) : null)}</div>`;
+      uy += L.H + 14;
+    }
+    unH = uy - Y;
+  }
+  return {html: h + extra, w: RW + (opts.unplaced&&unplaced.length? 60+OPW : 0), h: Math.max(H, unH)};
+}
+function cablesSVG(pos, b){
+  const keys = new Set();
+  const focus = [ui.hl, ui.hl&&peerOf(ui.hl), ui.linkFrom].filter(Boolean);
+  let paths = "";
+  for(const l of db.links){
+    const A = pos[l.a], B = pos[l.b]; if(!A||!B) continue;
+    const hot = focus.includes(l.a)||focus.includes(l.b);
+    if(!ui.cables && !hot) continue;
+    const dx = Math.abs(B.x-A.x), sag = 18 + dx*0.12 + Math.abs(B.y-A.y)*0.08;
+    const col = hot ? "#facc15" : (A.kind==="sfp"||B.kind==="sfp") ? "#c084fc" : "#4ade80";
+    paths += `<path d="M${A.x.toFixed(1)},${A.y.toFixed(1)} C${A.x.toFixed(1)},${(A.y+sag).toFixed(1)} ${B.x.toFixed(1)},${(B.y+sag).toFixed(1)} ${B.x.toFixed(1)},${B.y.toFixed(1)}" stroke="${col}" stroke-width="${hot?3:2}" fill="none" stroke-linecap="round" opacity="${hot?1:.75}"/>`;
+    paths += `<circle cx="${A.x}" cy="${A.y}" r="2.2" fill="${col}"/><circle cx="${B.x}" cy="${B.y}" r="2.2" fill="${col}"/>`;
+  }
+  return `<svg class="cables" width="1" height="1">${paths}</svg>`;
+}
+
+/* ================= SCENES ================= */
+function sceneRack(r){
+  const pos = {};
+  const R = rackHTML(r, 0, 0, pos, {unplaced:true});
+  return { html: R.html + cablesSVG(pos), pos, bounds:{x:-30, y:-60, w:R.w+60, h:R.h+80} };
+}
+function rowsOf(){
+  const rows = new Map();
+  [...db.racks].sort((a,b)=>(a.order-b.order)||a.name.localeCompare(b.name)).forEach(r=>{ const k=(r.row||"Rad 1").trim()||"Rad 1"; if(!rows.has(k)) rows.set(k,[]); rows.get(k).push(r); });
+  return [...rows.entries()].sort((a,b)=>a[0].localeCompare(b[0],"sk",{numeric:true}));
+}
+function sceneMap(){
+  // two arrangements: rows stacked (vertical) or rows side by side; pick the one that fits the screen better
+  const rows = rowsOf();
+  const build = horiz => {
+    const pos = {}; let html = ""; let x0 = 0, y0 = 0, maxW = 0, maxY = 0;
+    for(const [name, racks] of rows){
+      const maxH = Math.max(...racks.map(rackHeight));
+      html += `<div class="row-name" style="left:${x0}px;top:${y0}px">${esc(name)}</div>`;
+      let x = x0; const top = y0 + 170;
+      for(const r of racks){ html += rackHTML(r, x, top + (maxH - rackHeight(r)), pos).html; x += RW + 24; }
+      maxW = Math.max(maxW, x); maxY = Math.max(maxY, top + maxH + 60);
+      if(horiz) x0 = x + 400; else y0 = top + maxH + 200;
+    }
+    return { html: html + cablesSVG(pos), pos, bounds:{x:-30, y:-20, w:maxW+40, h:maxY+20} };
+  };
+  if(rows.length < 2) return build(false);
+  const W = window.innerWidth, H = window.innerHeight - 120;
+  const fit = b => Math.min(W/b.w, H/b.h);
+  const v = build(false), h = build(true);
+  return fit(h.bounds) > fit(v.bounds) ? h : v;
+}
+
+/* ================= VIEWPORT ================= */
+let VP = null; // {key, el, world, bounds, pos}
+function mountViewport(key, scene){
+  const el = document.getElementById("vp"); const world = el.querySelector(".world");
+  const top = el.getBoundingClientRect().top;
+  const tabsH = document.getElementById("tabs").offsetHeight;
+  el.style.height = Math.max(200, window.innerHeight - top - tabsH) + "px";
+  VP = {key, el, world, bounds:scene.bounds, pos:scene.pos};
+  if(!ui.vt[key]) ui.vt[key] = fitT(scene.bounds);
+  if(ui.hl && scene.pos[ui.hl]){
+    const p = scene.pos[ui.hl]; const t = ui.vt[key];
+    t.s = Math.max(t.s, 2.4);
+    t.x = el.clientWidth/2 - p.x*t.s; t.y = el.clientHeight/2 - p.y*t.s;
+    const k = ui.hl; setTimeout(()=>{ if(ui.hl===k) ui.hl=null; }, 5000);
+  }
+  applyT();
+}
+function fitT(b){
+  const W = VP.el.clientWidth, H = VP.el.clientHeight, m = 14;
+  const s = Math.min((W-2*m)/b.w, (H-2*m)/b.h);
+  return { s, x:(W - b.w*s)/2 - b.x*s, y:(H - b.h*s)/2 - b.y*s };
+}
+function applyT(){ if(!VP) return; const t = ui.vt[VP.key]; VP.world.style.transform = `translate(${t.x}px,${t.y}px) scale(${t.s})`; }
+function zoomAt(cx, cy, f){
+  const t = ui.vt[VP.key]; const fit = fitT(VP.bounds).s;
+  const s = Math.max(fit*0.5, Math.min(8, t.s*f)); const r = s/t.s;
+  t.x = cx - (cx - t.x)*r; t.y = cy - (cy - t.y)*r; t.s = s; applyT();
+}
+function zoomToRect(x,y,w,h, maxS=4){
+  const W = VP.el.clientWidth, H = VP.el.clientHeight;
+  const s = Math.min(maxS, (W-30)/w, (H-30)/h);
+  ui.vt[VP.key] = { s, x: W/2 - (x+w/2)*s, y: H/2 - (y+h/2)*s }; applyT();
+}
+// gestures
+const ptrs = new Map(); let gest = null, suppressClick = false;
+function gstart(){
+  const t = ui.vt[VP.key]; const pts=[...ptrs.values()];
+  const c = {x:pts.reduce((s,p)=>s+p.x,0)/pts.length, y:pts.reduce((s,p)=>s+p.y,0)/pts.length};
+  const d = pts.length>1 ? Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y) : 0;
+  return { t0:{...t}, c0:c, d0:d, moved: gest?gest.moved:false, start:pts.map(p=>({...p})) };
+}
+document.addEventListener("pointerdown", e=>{
+  if(!VP || !e.target.closest("#vp") || e.target.closest(".vpctl")) return;
+  const r = VP.el.getBoundingClientRect();
+  ptrs.set(e.pointerId, {x:e.clientX-r.left, y:e.clientY-r.top});
+  gest = gstart();
+  const hn = VP.el.querySelector('.vphint'); if(hn) hn.style.opacity = 0;
+});
+window.addEventListener("pointermove", e=>{
+  if(!ptrs.has(e.pointerId) || !VP) return;
+  const r = VP.el.getBoundingClientRect();
+  ptrs.set(e.pointerId, {x:e.clientX-r.left, y:e.clientY-r.top});
+  const pts=[...ptrs.values()];
+  const c = {x:pts.reduce((s,p)=>s+p.x,0)/pts.length, y:pts.reduce((s,p)=>s+p.y,0)/pts.length};
+  if(!gest.moved && (Math.hypot(c.x-gest.c0.x, c.y-gest.c0.y) > 6 || pts.length>1)) gest.moved = true;
+  if(!gest.moved) return;
+  const t = ui.vt[VP.key], t0 = gest.t0;
+  let s = t0.s;
+  if(pts.length>1 && gest.d0>0){
+    const d = Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
+    const fit = fitT(VP.bounds).s;
+    s = Math.max(fit*0.5, Math.min(8, t0.s * d/gest.d0));
+  }
+  t.s = s; t.x = c.x - (gest.c0.x - t0.x)*(s/t0.s); t.y = c.y - (gest.c0.y - t0.y)*(s/t0.s);
+  applyT();
+});
+function pend(e){
+  if(!ptrs.has(e.pointerId)) return;
+  ptrs.delete(e.pointerId);
+  if(ptrs.size===0){ if(gest && gest.moved){ suppressClick = true; setTimeout(()=>suppressClick=false, 60); } gest=null; }
+  else { const m = gest.moved; gest = gstart(); gest.moved = m; }
+}
+window.addEventListener("pointerup", pend); window.addEventListener("pointercancel", pend);
+document.addEventListener("wheel", e=>{
+  if(!VP || !e.target.closest("#vp")) return;
+  e.preventDefault();
+  const r = VP.el.getBoundingClientRect();
+  zoomAt(e.clientX-r.left, e.clientY-r.top, Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.0018)));
+}, {passive:false});
+document.addEventListener("gesturestart", e=>e.preventDefault());
+window.addEventListener("resize", ()=>{ if(VP){ const el=VP.el; const top=el.getBoundingClientRect().top; el.style.height=Math.max(200, window.innerHeight-top-document.getElementById("tabs").offsetHeight)+"px"; } });
 
 /* ================= RENDER ================= */
 const $app = document.getElementById("app");
 function render(){
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===ui.tab));
-  let h = "";
-  if(ui.tab==="racks") h = ui.rackId && rack(ui.rackId) ? viewRack() : viewRacks();
+  VP = null;
+  let h = "", scene = null, key = null;
+  if(ui.tab==="racks" && ui.rackId && rack(ui.rackId)){ const r = rack(ui.rackId); scene = sceneRack(r); key = "rack:"+r.id; h = viewRackHead(r); }
+  else if(ui.tab==="map"){ scene = db.racks.length ? sceneMap() : null; key = "map"; h = viewMapHead(); }
+  else if(ui.tab==="racks") h = viewRacks();
   else if(ui.tab==="links") h = viewLinks();
   else h = viewSettings();
-  $app.innerHTML = linkBar() + h;
-  if(ui.hl){
-    const el = document.querySelector(`.port[data-k="${CSS.escape(ui.hl)}"]`);
-    if(el){ el.scrollIntoView({block:"center", behavior:"smooth"}); }
-    const k = ui.hl; setTimeout(()=>{ if(ui.hl===k){ ui.hl=null; } }, 4500);
-  }
+  if(scene) h += `<div id="vp"><div class="world">${scene.html}</div>
+     <div class="vpctl"><button data-act="zin" title="Priblížiť">＋</button><button data-act="zout" title="Oddialiť">−</button><button data-act="zfit" title="Celé">⤢</button><button data-act="cables" class="${ui.cables?"on":""}" title="Zobraziť všetky káble">🧵</button></div>
+     <div class="vphint">${window.innerWidth<600?"2 prsty = zoom · ťukni na zariadenie":"Ťahaj = posun · koliesko / 2 prsty = zoom · klik na zariadenie = detail"}</div></div>`;
+  document.body.classList.toggle("vpmode", !!scene);
+  $app.innerHTML = h.replace("<!--LINKBAR-->", linkBar());
+  if(scene) mountViewport(key, scene);
 }
-function header(title, left="", right=""){
-  return `<header class="top">${left}<h1>${title}</h1>${right}</header>`;
-}
+function header(title, left="", right=""){ return `<header class="top">${left}<h1>${title}</h1>${right}</header><!--LINKBAR-->`; }
 function linkBar(){
   if(!ui.linkFrom) return "";
-  return `<div class="linkbar"><span>🔗 ${esc(portName(ui.linkFrom))} → ťukni na druhý port${ui.tab!=="racks"||!ui.rackId?" (otvor rack)":" (aj v inom racku)"}</span><button data-act="cancelLink">Zrušiť</button></div>`;
+  return `<div class="linkbar"><span>🔗 ${esc(portName(ui.linkFrom))} → vyber druhý port (aj v inom racku / na mape)</span><button data-act="cancelLink">Zrušiť</button></div>`;
+}
+function viewRackHead(r){
+  return header(esc(r.name), `<button class="iconbtn" data-act="back">‹</button>`,
+    `<button class="iconbtn" data-act="addDev">＋</button><button class="iconbtn" data-act="editRack">✏️</button>`);
+}
+function viewMapHead(){
+  let h = header("🗺️ Mapa", "", `<button class="iconbtn" data-act="addRack">＋ Rack</button>`);
+  if(!db.racks.length) h += `<main><div class="empty"><div style="font-size:44px">🗺️</div><p>Najprv pridaj rack.</p></div></main>`;
+  return h;
 }
 
 function viewRacks(){
   let h = header("🗄️ Racky", "", `<button class="iconbtn" data-act="addRack">＋ Rack</button>`);
   h += `<main><input class="search" id="q" placeholder="Hľadať zariadenie, IP, VLAN, popis portu…" value="${esc(ui.q)}">`;
-  if(ui.q.trim()){ h += searchResults(ui.q.trim().toLowerCase()); }
-  if(!db.racks.length){
-    h += `<div class="empty"><div style="font-size:44px">🗄️</div><p>Zatiaľ nemáš žiadny rack.</p><button class="btn primary" data-act="addRack">＋ Pridať prvý rack</button></div>`;
-  } else if(!ui.q.trim()){
-    for(const r of db.racks){
+  if(ui.q.trim()) return h + searchResults(ui.q.trim().toLowerCase()) + `</main>`;
+  if(!db.racks.length)
+    return h + `<div class="empty"><div style="font-size:44px">🗄️</div><p>Zatiaľ nemáš žiadny rack.</p><button class="btn primary" data-act="addRack">＋ Pridať prvý rack</button></div></main>`;
+  for(const [name, racks] of rowsOf()){
+    h += `<div class="rowtitle">${esc(name)}</div>`;
+    for(const r of racks){
       const ds = devsIn(r.id);
-      const used = ds.reduce((s,d)=>s+(d.uPos?(+d.uSize||1):0),0);
-      h += `<div class="card rackitem" data-act="openRack" data-id="${r.id}" style="cursor:pointer">
+      const used = ds.reduce((s,d)=>s+(isPlaced(d,r)?d.uSize:0),0);
+      const ports = ds.reduce((s,d)=>s+allPids(d).length,0);
+      const linked = db.links.reduce((s,l)=>s+[l.a,l.b].filter(k=>{const d=dev(splitPk(k)[0]);return d&&d.rackId===r.id;}).length,0);
+      h += `<div class="card rackitem" data-act="openRack" data-id="${r.id}">
         <div class="ic">🗄️</div><div class="t"><b>${esc(r.name)}</b>
-        <span class="muted small">${esc(r.location||"")}${r.location?" · ":""}${ds.length} zariadení · ${used}/${r.height}U</span></div><span class="muted">›</span></div>`;
+        <span class="muted small">${esc(r.location||"")}${r.location?" · ":""}${ds.length} zariadení · ${used}/${r.height}U · ${linked}/${ports} portov zapojených</span></div><span class="muted">›</span></div>`;
     }
   }
   return h + `</main>`;
@@ -242,81 +524,24 @@ function searchResults(q){
         res.push(`<button class="sres" data-act="gotoPort" data-k="${pk(d.id,pid)}"><b>${esc(d.name)} · ${portLabel(pid)}</b><br><span class="muted small">${esc(r?r.name:"")} · ${esc(m.desc||"")} ${m.vlan?"· VLAN "+esc(m.vlan):""}</span></button>`);
     }
   }
-  return res.length ? res.join("") + `<div style="height:10px"></div>` : `<p class="muted">Nič sa nenašlo.</p>`;
-}
-
-function viewRack(){
-  const r = rack(ui.rackId);
-  const ds = devsIn(r.id);
-  let h = header(esc(r.name), `<button class="iconbtn" data-act="back">‹</button>`, `<button class="iconbtn" data-act="editRack">✏️</button>`);
-  h += `<main><div class="row" style="margin-bottom:10px"><span class="muted small" style="flex:1">${esc(r.location||"")}${r.location?" · ":""}${r.height}U · ${ds.length} zariadení</span>
-    <button class="btn primary small" data-act="addDev">＋ Zariadenie</button></div>`;
-  if(r.note) h += `<div class="muted small" style="margin-bottom:10px">${esc(r.note)}</div>`;
-  // occupancy
-  const placed = ds.filter(d=>d.uPos>=1 && d.uPos+(+d.uSize||1)-1<=r.height).sort((a,b)=>b.uPos-a.uPos);
-  const top = {}; // top U -> device
-  placed.forEach(d=>{ top[d.uPos+(+d.uSize||1)-1] = d; });
-  const occ = new Set(); placed.forEach(d=>{ for(let u=d.uPos;u<d.uPos+(+d.uSize||1);u++) occ.add(u); });
-  const unplaced = ds.filter(d=>!placed.includes(d));
-  h += `<div class="rack">`;
-  let u = r.height;
-  while(u>=1){
-    if(top[u]){
-      const d = top[u]; const lo=d.uPos, hi=u;
-      h += `<div class="u-row"><div class="u-num"><span>${hi}</span>${hi!==lo?`<span>${lo}</span>`:""}</div><div class="u-body">${devCard(d)}</div><div class="u-num r"><span>${hi}</span>${hi!==lo?`<span>${lo}</span>`:""}</div></div>`;
-      u = lo-1;
-    } else if(!occ.has(u)){
-      let lo=u; while(lo-1>=1 && !occ.has(lo-1) && !top[lo-1]) lo--;
-      const n = u-lo+1;
-      h += `<div class="u-row"><div class="u-num"><span>${u}</span>${n>1?`<span>${lo}</span>`:""}</div><div class="u-body"><button class="u-free" data-act="addDev" data-u="${lo}"><span>${n>1?`U${lo}–U${u}`:`U${u}`} · voľné (${n}U)</span><span>＋</span></button></div><div class="u-num r"><span>${u}</span>${n>1?`<span>${lo}</span>`:""}</div></div>`;
-      u = lo-1;
-    } else u--;
-  }
-  h += `</div>`;
-  if(unplaced.length){
-    h += `<h3 style="margin:18px 0 8px;font-size:15px">Bez pozície v racku</h3>`;
-    unplaced.forEach(d=>{ h += `<div style="margin-bottom:8px">${devCard(d)}</div>`; });
-  }
-  h += `<div class="legend"><span><i></i>voľný</span><span><i style="background:#14532d;border-color:#22c55e"></i>prepojený</span><span><i style="background:#3b1d5c;border-color:#a855f7"></i>SFP/optika</span><span><i style="background:#0f141a;position:relative"></i>• má popis/VLAN</span></div>`;
-  return h + `</main>`;
-}
-function devCard(d){
-  const t = TYPES[d.type]||TYPES.other;
-  let h = `<div class="dev t-${d.type}"><button class="devhead" data-act="devInfo" data-id="${d.id}"><span>${t.ic}</span><b>${esc(d.name)}</b><span class="ip">${esc(d.ip||"")}</span><span class="sp"></span><span class="badge">${t.n}</span></button>`;
-  const selPeer = ui.linkFrom ? null : null;
-  const hlPeer = ui.hl ? peerOf(ui.hl) : null;
-  const mk = (pid, cls) => {
-    const k = pk(d.id,pid); const l = linkOf(k); const m = d.portMeta[pid];
-    let c = "port "+cls; if(l) c+=" linked"; if(m&&(m.desc||m.vlan)) c+=" hasinfo";
-    if(ui.linkFrom===k) c+=" sel"; if(ui.hl===k) c+=" hl"; if(hlPeer===k) c+=" peer";
-    const tip = (l? "→ "+portName(l.a===k?l.b:l.a) : "voľný") + (m&&m.desc?" | "+m.desc:"") + (m&&m.vlan?" | VLAN "+m.vlan:"");
-    return `<button class="${c}" data-act="port" data-k="${k}" title="${esc(portLabel(pid))}: ${esc(tip)}">${portLabel(pid,true)}</button>`;
-  };
-  if(d.rj>0){ h += `<div class="ports">`; for(let i=1;i<=d.rj;i++) h+=mk("p"+i,""); h+=`</div>`; }
-  if(d.sfp>0){ h += `<div class="ports">`; for(let i=1;i<=d.sfp;i++) h+=mk("s"+i,"sfp"); h+=`</div>`; }
-  if(d.desc) h += `<div class="devnote">${esc(d.desc)}</div>`;
-  return h + `</div>`;
+  return res.length ? res.join("") : `<p class="muted">Nič sa nenašlo.</p>`;
 }
 
 function viewLinks(){
   let h = header("🔗 Prepojenia", "", `<span class="muted small">${db.links.length}</span>`);
   h += `<main><input class="search" id="lq" placeholder="Filter: rack, zariadenie, port, VLAN, popis…" value="${esc(ui.lq)}">`;
-  if(!db.links.length) return h + `<div class="empty"><div style="font-size:44px">🔗</div><p>Zatiaľ žiadne prepojenia.<br>Otvor rack, ťukni na port a zvoľ „Prepojiť s…“.</p></div></main>`;
+  if(!db.links.length) return h + `<div class="empty"><div style="font-size:44px">🔗</div><p>Zatiaľ žiadne prepojenia.<br>Otvor rack, ťukni na zariadenie → port → „Prepojiť s…“.</p></div></main>`;
+  const q = ui.lq.trim().toLowerCase();
   const rows = db.links.map(l=>{
     const ea = endInfo(l.a), eb = endInfo(l.b);
-    // order so that patch panel / lower sort is left
     let A=ea,B=eb; if(sortKey(eb)<sortKey(ea)){A=eb;B=ea;}
     return {l,A,B,key:sortKey(A)};
-  }).filter(x=>{
-    if(!ui.lq.trim()) return true;
-    const q = ui.lq.trim().toLowerCase();
-    return [x.A.text,x.B.text,x.l.note].join(" ").toLowerCase().includes(q);
-  }).sort((a,b)=>a.key<b.key?-1:a.key>b.key?1:0);
+  }).filter(x=>!q || [x.A.text,x.B.text].join(" ").toLowerCase().includes(q))
+    .sort((a,b)=>a.key<b.key?-1:a.key>b.key?1:0);
   h += `<table class="ltable"><thead><tr><th>Z</th><th></th><th>Do</th><th></th></tr></thead><tbody>`;
-  for(const x of rows){
+  for(const x of rows)
     h += `<tr class="click" data-act="gotoPort" data-k="${x.A.k}"><td class="ep">${x.A.html}</td><td class="arrow">⇄</td><td class="ep">${x.B.html}</td>
       <td class="extra"><button class="btn small danger" data-act="delLink" data-id="${x.l.id}">Odpojiť</button></td></tr>`;
-  }
   h += `</tbody></table>`;
   if(!rows.length) h += `<p class="muted">Filtru nič nevyhovuje.</p>`;
   h += `<div class="row" style="margin-top:14px"><button class="btn" data-act="exportCsv">⬇️ Export do CSV (Excel)</button></div>`;
@@ -333,22 +558,18 @@ function sortKey(e){
   const tp = e.d && e.d.type==="patchpanel" ? "0" : "1";
   return tp + (e.r?e.r.name:"") + "|" + (e.d?e.d.name:"") + "|" + e.pid[0] + String(e.pid.slice(1)).padStart(4,"0");
 }
-
 function viewSettings(){
-  let h = header("⚙️ Nastavenia");
-  h += `<main>
-  <div class="card"><b>Záloha dát</b><p class="muted small">Dáta sú uložené len v tomto prehliadači / telefóne. Raz za čas si sprav zálohu – pri vymazaní dát prehliadača by sa stratili.</p>
+  return header("⚙️ Nastavenia") + `<main>
+  <div class="card"><b>Záloha dát</b><p class="muted small">Dáta sú uložené len v tomto prehliadači / telefóne. Raz za čas si sprav zálohu – pri vymazaní dát prehliadača by sa stratili. Záloha sa dá importovať aj do iného zariadenia.</p>
     <div class="row"><button class="btn primary" data-act="exportJson">⬇️ Exportovať zálohu (.json)</button>
     <button class="btn" data-act="importJson">⬆️ Importovať zálohu</button></div>
     <input type="file" id="impFile" accept=".json,application/json" hidden></div>
   <div class="card"><b>Export prepojení</b><p class="muted small">Tabuľka všetkých prepojení pre Excel.</p><button class="btn" data-act="exportCsv">⬇️ CSV</button></div>
   <div class="card"><b>Pridať na plochu</b><p class="muted small">
-    <b>iPhone (Safari):</b> tlačidlo Zdieľať → „Pridať na plochu“.<br>
-    <b>Android (Chrome):</b> menu ⋮ → „Pridať na plochu“ / „Inštalovať aplikáciu“.</p></div>
+    <b>iPhone (Safari):</b> Zdieľať → „Pridať na plochu“.<br><b>Android (Chrome):</b> menu ⋮ → „Pridať na plochu“.</p></div>
   <div class="card"><b>Štatistika</b><p class="muted small">${db.racks.length} rackov · ${db.devices.length} zariadení · ${db.links.length} prepojení</p>
     <button class="btn danger" data-act="wipe">🗑️ Vymazať všetky dáta</button></div>
   </main>`;
-  return h;
 }
 
 /* ================= SHEETS ================= */
@@ -358,27 +579,33 @@ function closeSheet(){ $modal.innerHTML = ""; }
 const xBtn = `<button class="iconbtn x" data-act="close">✕</button>`;
 
 function rackForm(r){
-  const n = !r; r = r || {name:"", location:"", height:42, note:""};
+  const n = !r;
+  const rowNames = [...new Set(db.racks.map(x=>x.row||"Rad 1"))];
+  r = r || {name:"", location:"", height:42, note:"", row: rowNames[0]||"Rad 1", order: db.racks.length+1};
   openSheet(`<h2>${n?"Nový rack":"Upraviť rack"}${xBtn}</h2>
     <form id="fRack">
-      <label class="f">Názov *<input name="name" required value="${esc(r.name)}" placeholder="napr. Rack A – serverovňa"></label>
+      <label class="f">Názov *<input name="name" required value="${esc(r.name)}" placeholder="napr. Rack A1"></label>
       <div class="grid2"><label class="f">Umiestnenie<input name="location" value="${esc(r.location)}" placeholder="budova, miestnosť"></label>
       <label class="f">Výška (U)<input name="height" type="number" min="1" max="60" value="${r.height}"></label></div>
+      <div class="grid2"><label class="f">Rad na mape<input name="row" list="rowlist" value="${esc(r.row)}" placeholder="napr. Serverovňa – rad A"></label>
+      <label class="f">Poradie v rade (zľava)<input name="order" type="number" min="1" value="${r.order}"></label></div>
+      <datalist id="rowlist">${rowNames.map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
       <label class="f">Poznámka<textarea name="note">${esc(r.note)}</textarea></label>
       <div class="actions">${n?"":`<button type="button" class="btn danger" data-act="delRack">Vymazať rack</button>`}<button class="btn primary">Uložiť</button></div>
     </form>`);
   document.getElementById("fRack").onsubmit = e => {
     e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
     const height = Math.max(1, Math.min(60, parseInt(f.height)||42));
+    const v = {name:f.name.trim(), location:f.location.trim(), height, note:f.note.trim(), row:f.row.trim()||"Rad 1", order:parseInt(f.order)||1};
     if(!n){
-      const tooHigh = devsIn(r.id).filter(d=>d.uPos && d.uPos+(+d.uSize||1)-1>height);
+      const tooHigh = devsIn(r.id).filter(d=>d.uPos && d.uPos+d.uSize-1>height);
       if(tooHigh.length && !confirm(`${tooHigh.length} zariadení sa nezmestí do ${height}U – presunú sa medzi „bez pozície“. Pokračovať?`)) return;
       tooHigh.forEach(d=>d.uPos=null);
-      Object.assign(r,{name:f.name.trim(),location:f.location.trim(),height,note:f.note.trim()});
+      Object.assign(r, v); delete ui.vt["rack:"+r.id];
     } else {
-      const nr = {id:uid(),name:f.name.trim(),location:f.location.trim(),height,note:f.note.trim()};
-      db.racks.push(nr); ui.rackId = nr.id;
+      const nr = Object.assign({id:uid()}, v); db.racks.push(nr); ui.rackId = nr.id; ui.tab="racks";
     }
+    delete ui.vt.map;
     save(); closeSheet(); render(); toast("Uložené");
   };
 }
@@ -386,9 +613,10 @@ function rackForm(r){
 function devForm(d, preset={}){
   const n = !d;
   const t0 = preset.type || "switch";
-  d = d || {type:t0, name:"", model:"", ip:"", vlans:"", desc:"", rackId:ui.rackId, uPos:preset.u||"", uSize:TYPES[t0].u, rj:TYPES[t0].rj, sfp:TYPES[t0].sfp};
+  d = d || {type:t0, name:"", model:"", ip:"", vlans:"", desc:"", rackId:preset.rackId||ui.rackId||(db.racks[0]&&db.racks[0].id), uPos:preset.u||"", uSize:TYPES[t0].u, rj:TYPES[t0].rj, up:TYPES[t0].up, sfp:TYPES[t0].sfp, layout:"auto"};
   const opts = Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===d.type?"selected":""}>${v.ic} ${v.n}</option>`).join("");
   const rOpts = db.racks.map(r=>`<option value="${r.id}" ${r.id===d.rackId?"selected":""}>${esc(r.name)}</option>`).join("");
+  const lOpts = Object.entries(LAYOUTS).map(([k,v])=>`<option value="${k}" ${k===d.layout?"selected":""}>${v}</option>`).join("");
   openSheet(`<h2>${n?"Nové zariadenie":"Upraviť zariadenie"}${xBtn}</h2>
     <form id="fDev">
       <div class="grid2"><label class="f">Typ<select name="type" id="fType">${opts}</select></label>
@@ -397,8 +625,10 @@ function devForm(d, preset={}){
       <div class="grid2"><label class="f">IP adresa<input name="ip" value="${esc(d.ip)}" inputmode="decimal" placeholder="192.168.1.2"></label>
       <label class="f">Model<input name="model" value="${esc(d.model)}" placeholder="napr. Cisco C9200-24T"></label></div>
       <label class="f">VLANy (oddelené čiarkou)<input name="vlans" value="${esc(d.vlans)}" placeholder="1, 10, 20, 100"></label>
-      <div class="grid2"><label class="f">Počet portov RJ45<input name="rj" type="number" min="0" max="128" value="${d.rj}"></label>
-      <label class="f">Počet optických (SFP)<input name="sfp" type="number" min="0" max="64" value="${d.sfp}"></label></div>
+      <div class="grid3"><label class="f">Porty RJ45<input name="rj" type="number" min="0" max="128" value="${d.rj}"></label>
+      <label class="f">Uplink RJ45<input name="up" type="number" min="0" max="16" value="${d.up}"></label>
+      <label class="f">SFP (optika)<input name="sfp" type="number" min="0" max="64" value="${d.sfp}"></label></div>
+      <label class="f">Rozloženie RJ45 portov<select name="layout">${lOpts}</select></label>
       <div class="grid2"><label class="f">Pozícia – spodné U<input name="uPos" type="number" min="1" value="${d.uPos||""}" placeholder="prázdne = bez pozície"></label>
       <label class="f">Výška (U)<input name="uSize" type="number" min="1" max="20" value="${d.uSize||1}"></label></div>
       <label class="f">Popis<textarea name="desc" placeholder="čo to je, kam to ide, prihlasovanie…">${esc(d.desc)}</textarea></label>
@@ -406,50 +636,58 @@ function devForm(d, preset={}){
     </form>`);
   const fType = document.getElementById("fType");
   if(n) fType.onchange = () => { const t=TYPES[fType.value]; const f=document.getElementById("fDev");
-    f.rj.value=t.rj; f.sfp.value=t.sfp; f.uSize.value=t.u; };
+    f.rj.value=t.rj; f.up.value=t.up; f.sfp.value=t.sfp; f.uSize.value=t.u; };
   document.getElementById("fDev").onsubmit = e => {
     e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
     const nd = { type:f.type, name:f.name.trim(), model:f.model.trim(), ip:f.ip.trim(), vlans:parseVlans(f.vlans).join(", "), desc:f.desc.trim(),
-      rackId:f.rackId, uPos: f.uPos? parseInt(f.uPos):null, uSize: Math.max(1,parseInt(f.uSize)||1),
-      rj: Math.max(0,Math.min(128,parseInt(f.rj)||0)), sfp: Math.max(0,Math.min(64,parseInt(f.sfp)||0)) };
+      rackId:f.rackId, uPos: f.uPos? parseInt(f.uPos):null, uSize: Math.max(1,parseInt(f.uSize)||1), layout:f.layout,
+      rj: Math.max(0,Math.min(128,parseInt(f.rj)||0)), up: Math.max(0,Math.min(16,parseInt(f.up)||0)), sfp: Math.max(0,Math.min(64,parseInt(f.sfp)||0)) };
     const r = rack(nd.rackId);
+    if(!r){ alert("Najprv vytvor rack."); return; }
     if(nd.uPos){
       if(nd.uPos+nd.uSize-1 > r.height){ alert(`Zariadenie presahuje výšku racku (${r.height}U).`); return; }
-      const clash = devsIn(r.id).find(o=>o.id!==(d&&d.id) && o.uPos && o.uPos<=nd.uPos+nd.uSize-1 && nd.uPos<=o.uPos+(+o.uSize||1)-1);
+      const clash = devsIn(r.id).find(o=>o.id!==(d&&d.id) && o.uPos && o.uPos<=nd.uPos+nd.uSize-1 && nd.uPos<=o.uPos+o.uSize-1);
       if(clash){ alert(`Pozícia sa prekrýva so zariadením „${clash.name}“ (U${clash.uPos}${clash.uSize>1?"–U"+(clash.uPos+clash.uSize-1):""}).`); return; }
     }
-    if(n){
-      db.devices.push(Object.assign({id:uid(), portMeta:{}}, nd));
-    } else {
-      // removed ports?
+    if(n) db.devices.push(Object.assign({id:uid(), portMeta:{}}, nd));
+    else {
       const lost = db.links.filter(l=>[l.a,l.b].some(k=>{ const [did,pid]=splitPk(k); return did===d.id && !portExists(nd,pid); }));
       if(lost.length && !confirm(`Znížením počtu portov sa zrušia ${lost.length} prepojenia. Pokračovať?`)) return;
       db.links = db.links.filter(l=>!lost.includes(l));
       Object.assign(d, nd);
       for(const pid of Object.keys(d.portMeta)) if(!portExists(d,pid)) delete d.portMeta[pid];
     }
-    ui.rackId = nd.rackId;
+    if(ui.tab==="racks") ui.rackId = nd.rackId;
     save(); closeSheet(); render(); toast("Uložené");
   };
 }
 
+function frontPanel(d){
+  const L = devLayout(d);
+  const avail = Math.min(720, window.innerWidth) - 34;
+  const minK = window.innerWidth < 760 ? 2.0 : 1.3;
+  const k = Math.max(avail/OPW, minK);
+  return `<div class="fpwrap"><div class="fp" style="width:${OPW*k}px;height:${L.H*k}px">${devHTML(d,0,0,null,`transform:scale(${k})`)}</div></div>`;
+}
 function devInfo(d){
   const t = TYPES[d.type]||TYPES.other; const r = rack(d.rackId);
   const vl = parseVlans(d.vlans).map(v=>`<span class="vl">${esc(v)}</span>`).join("") || `<span class="muted">—</span>`;
   const conns = [];
-  const all = [...Array.from({length:d.rj},(_,i)=>"p"+(i+1)), ...Array.from({length:d.sfp},(_,i)=>"s"+(i+1))];
-  for(const pid of all){
+  for(const pid of allPids(d)){
     const k = pk(d.id,pid); const p = peerOf(k); const m = d.portMeta[pid];
-    if(p || (m&&(m.desc||m.vlan))) conns.push(`<tr class="click" data-act="portSheet" data-k="${k}"><td><b>${portLabel(pid)}</b></td><td>${p?esc(portName(p)):'<span class="muted">—</span>'}${m&&(m.desc||m.vlan)?`<br><span class="muted small">${esc(m.desc||"")}${m.vlan?" · VLAN "+esc(m.vlan):""}</span>`:""}</td></tr>`);
+    if(p || (m&&(m.desc||m.vlan))) conns.push(`<tr data-act="portSheet" data-k="${k}"><td><b>${portLabel(pid)}</b></td><td>${p?esc(portName(p)):'<span class="muted">—</span>'}${m&&(m.desc||m.vlan)?`<br><span class="muted small">${esc(m.desc||"")}${m.vlan?" · VLAN "+esc(m.vlan):""}</span>`:""}</td></tr>`);
   }
   const used = db.links.filter(l=>splitPk(l.a)[0]===d.id||splitPk(l.b)[0]===d.id).length;
   openSheet(`<h2>${t.ic} ${esc(d.name)}${xBtn}</h2>
+    ${ui.linkFrom?`<div class="hintbox">🔗 Ťukni na port, s ktorým chceš prepojiť <b>${esc(portName(ui.linkFrom))}</b>.</div>`:""}
+    ${allPids(d).length?`<div class="small muted">Ťukni na port ${window.innerWidth<760?"(panel sa dá posúvať do strany)":""}</div>${frontPanel(d)}`:""}
+    <div class="legend" style="margin-bottom:12px"><span><i></i>voľný</span><span><i style="background:#166534;border-color:#4ade80"></i>prepojený</span><span><i style="background:#5b21b6;border-color:#c084fc"></i>SFP</span><span><i style="border-color:#8d9a5a"></i>uplink</span><span>🟠 = má popis/VLAN</span></div>
     <dl class="kv">
       <dt>Typ</dt><dd>${t.n}${d.model?" · "+esc(d.model):""}</dd>
       <dt>IP</dt><dd class="mono">${d.ip?esc(d.ip):'<span class="muted">—</span>'}</dd>
       <dt>VLANy</dt><dd>${vl}</dd>
-      <dt>Rack</dt><dd>${esc(r?r.name:"")}${d.uPos?` · U${d.uPos}${d.uSize>1?"–U"+(d.uPos+d.uSize-1):""}`:" · bez pozície"}</dd>
-      <dt>Porty</dt><dd>${d.rj} × RJ45${d.sfp?` + ${d.sfp} × SFP`:""} · obsadené ${used}</dd>
+      <dt>Rack</dt><dd>${esc(r?r.name:"")}${isPlaced(d,r)?` · U${d.uPos}${d.uSize>1?"–U"+(d.uPos+d.uSize-1):""}`:" · bez pozície"}</dd>
+      <dt>Porty</dt><dd>${d.rj} × RJ45${d.up?` + ${d.up} × uplink`:""}${d.sfp?` + ${d.sfp} × SFP`:""} · zapojené ${used}</dd>
       ${d.desc?`<dt>Popis</dt><dd style="white-space:pre-wrap">${esc(d.desc)}</dd>`:""}
     </dl>
     ${conns.length?`<b class="small muted">Zapojené / popísané porty</b><table class="ptable">${conns.join("")}</table>`:""}
@@ -459,8 +697,9 @@ function devInfo(d){
 function portSheet(k){
   const [did,pid] = splitPk(k); const d = dev(did); if(!d) return;
   const m = d.portMeta[pid] || {}; const l = linkOf(k); const p = l ? (l.a===k?l.b:l.a) : null;
-  openSheet(`<h2>${esc(d.name)} · ${portLabel(pid)}${pid[0]==="s"?" <span class='badge'>optika</span>":""}${xBtn}</h2>
-    ${p?`<div class="peerbox"><span class="muted small">Prepojené s</span><br><b>${esc(portName(p))}</b>${(()=>{const [pd,pp]=splitPk(p);const pm=(dev(pd)?.portMeta[pp])||{};return pm.desc||pm.vlan?`<br><span class="muted small">${esc(pm.desc||"")}${pm.vlan?" · VLAN "+esc(pm.vlan):""}</span>`:""})()}
+  const pm = p ? ((dev(splitPk(p)[0])||{portMeta:{}}).portMeta[splitPk(p)[1]]||{}) : {};
+  openSheet(`<h2>${esc(d.name)} · ${portLabel(pid)}${pid[0]==="s"?" <span class='vl'>optika</span>":""}${xBtn}</h2>
+    ${p?`<div class="peerbox"><span class="muted small">Prepojené s</span><br><b>${esc(portName(p))}</b>${pm.desc||pm.vlan?`<br><span class="muted small">${esc(pm.desc||"")}${pm.vlan?" · VLAN "+esc(pm.vlan):""}</span>`:""}
       <div class="row" style="margin-top:8px"><button class="btn small" data-act="gotoPort" data-k="${p}">👁️ Ukázať druhý koniec</button><button class="btn small danger" data-act="delLink" data-id="${l.id}">✂️ Odpojiť</button></div></div>`
      :`<div class="peerbox"><span class="muted">Port je voľný.</span><div style="margin-top:8px"><button class="btn primary small" data-act="startLink" data-k="${k}">🔗 Prepojiť s iným portom…</button></div></div>`}
     <form id="fPort">
@@ -479,7 +718,7 @@ function portSheet(k){
 /* ================= ACTIONS ================= */
 function portTap(k){
   if(ui.linkFrom){
-    if(ui.linkFrom===k){ ui.linkFrom=null; render(); return; }
+    if(ui.linkFrom===k){ ui.linkFrom=null; closeSheet(); render(); return; }
     if(linkOf(ui.linkFrom)){ ui.linkFrom=null; render(); return; }
     const ex = linkOf(k);
     if(ex){
@@ -488,7 +727,7 @@ function portTap(k){
     }
     db.links.push({id:uid(), a:ui.linkFrom, b:k});
     const from = ui.linkFrom; ui.linkFrom = null; ui.hl = k;
-    save(); render(); toast("Prepojené: "+portName(from,false)+" ⇄ "+portName(k,false));
+    save(); closeSheet(); render(); toast("Prepojené: "+portName(from,false)+" ⇄ "+portName(k,false));
     return;
   }
   portSheet(k);
@@ -500,12 +739,19 @@ function gotoPort(k){
 
 document.addEventListener("click", e => {
   const el = e.target.closest("[data-act]"); if(!el) return;
+  if(suppressClick && el.closest("#vp")) return;
   const a = el.dataset.act, id = el.dataset.id, k = el.dataset.k;
   if(a==="closeOv"){ if(e.target===el) closeSheet(); return; }
-  e.stopPropagation();
   switch(a){
-    case "tab": ui.tab = el.dataset.tab; if(ui.tab==="racks" && el.closest("#tabs") && !ui.linkFrom && ui.tab===ui._last) ui.rackId=null; ui._last=ui.tab; window.scrollTo(0,0); render(); break;
+    case "tab": {
+      const t = el.dataset.tab;
+      if(t==="racks" && ui.tab==="racks") ui.rackId=null;
+      ui.tab = t; window.scrollTo(0,0); render(); break; }
     case "close": closeSheet(); break;
+    case "zin": zoomAt(VP.el.clientWidth/2, VP.el.clientHeight/2, 1.5); break;
+    case "zout": zoomAt(VP.el.clientWidth/2, VP.el.clientHeight/2, 1/1.5); break;
+    case "zfit": ui.vt[VP.key] = fitT(VP.bounds); applyT(); break;
+    case "cables": ui.cables = !ui.cables; render(); break;
     case "addRack": rackForm(); break;
     case "editRack": rackForm(rack(ui.rackId)); break;
     case "delRack": {
@@ -515,11 +761,16 @@ document.addEventListener("click", e => {
       db.links = db.links.filter(l=>!ids.has(splitPk(l.a)[0]) && !ids.has(splitPk(l.b)[0]));
       db.devices = db.devices.filter(d=>!ids.has(d.id)); db.racks = db.racks.filter(x=>x!==r);
       if(ui.linkFrom && ids.has(splitPk(ui.linkFrom)[0])) ui.linkFrom=null;
-      ui.rackId=null; save(); closeSheet(); render(); toast("Rack vymazaný"); break; }
-    case "openRack": ui.rackId = id; window.scrollTo(0,0); render(); break;
+      ui.rackId=null; delete ui.vt.map; save(); closeSheet(); render(); toast("Rack vymazaný"); break; }
+    case "openRack": ui.tab="racks"; ui.rackId = id; window.scrollTo(0,0); render(); break;
     case "back": ui.rackId = null; render(); break;
-    case "addDev": devForm(null, {u: el.dataset.u ? +el.dataset.u : ""}); break;
+    case "addDev": if(!db.racks.length){ rackForm(); break; } devForm(null, {}); break;
+    case "freeU": {
+      const lo=+el.dataset.lo, hi=+el.dataset.hi; const rc = el.getBoundingClientRect();
+      const frac = Math.min(.999, Math.max(0, (e.clientY - rc.top)/rc.height));
+      devForm(null, {u: hi - Math.floor(frac*(hi-lo+1)), rackId: el.dataset.rack}); break; }
     case "editDev": devForm(dev(id)); break;
+    case "dev": devInfo(dev(id)); break;
     case "devInfo": devInfo(dev(id)); break;
     case "delDev": {
       const d = dev(id); const n = db.links.filter(l=>splitPk(l.a)[0]===id||splitPk(l.b)[0]===id).length;
@@ -528,29 +779,37 @@ document.addEventListener("click", e => {
       db.devices = db.devices.filter(x=>x!==d);
       if(ui.linkFrom && splitPk(ui.linkFrom)[0]===id) ui.linkFrom=null;
       save(); closeSheet(); render(); toast("Vymazané"); break; }
-    case "port": portTap(k); break;
+    case "port": {
+      // in zoomed-out view the port is too small to hit reliably → open device panel instead
+      if(el.closest("#vp") && el.getBoundingClientRect().width < 15){ devInfo(dev(splitPk(k)[0])); break; }
+      portTap(k); break; }
     case "portSheet": portSheet(k); break;
-    case "startLink": ui.linkFrom = k; closeSheet(); render(); break;
+    case "startLink": ui.linkFrom = k; closeSheet(); render(); toast("Teraz vyber druhý port"); break;
     case "cancelLink": ui.linkFrom = null; render(); break;
     case "delLink": {
       const l = db.links.find(x=>x.id===id); if(!l) return;
       if(!confirm(`Odpojiť ${portName(l.a)} ⇄ ${portName(l.b)}?`)) return;
       db.links = db.links.filter(x=>x!==l); save(); closeSheet(); render(); toast("Odpojené"); break; }
     case "gotoPort": gotoPort(k); break;
-    case "gotoDev": { const d = dev(id); ui.rackId=d.rackId; ui.q=""; render();
-      const el2=document.querySelector(`[data-act="devInfo"][data-id="${id}"]`); el2&&el2.scrollIntoView({block:"center"}); devInfo(d); break; }
+    case "gotoDev": {
+      const d = dev(id); ui.tab="racks"; ui.rackId=d.rackId; ui.q=""; render();
+      const r = rack(d.rackId);
+      if(VP && isPlaced(d,r)) zoomToRect(POST, TOPF+(r.height-(d.uPos+d.uSize-1))*UH, OPW, d.uSize*UH, 2.5);
+      devInfo(d); break; }
     case "exportJson": exportJson(); break;
     case "importJson": document.getElementById("impFile").click(); break;
     case "exportCsv": exportCsv(); break;
     case "wipe":
       if(!confirm("Naozaj vymazať VŠETKY racky, zariadenia a prepojenia?")) return;
       if(!confirm("Určite? Toto sa nedá vrátiť (ak nemáš zálohu).")) return;
-      db = {racks:[],devices:[],links:[]}; ui.rackId=null; ui.linkFrom=null; save(); render(); toast("Vymazané"); break;
+      db = {racks:[],devices:[],links:[]}; ui.rackId=null; ui.linkFrom=null; ui.vt={}; save(); render(); toast("Vymazané"); break;
   }
 });
 document.addEventListener("input", e => {
-  if(e.target.id==="q"){ ui.q = e.target.value; const pos=e.target.selectionStart; render(); const i=document.getElementById("q"); i.focus(); i.setSelectionRange(pos,pos); }
-  if(e.target.id==="lq"){ ui.lq = e.target.value; const pos=e.target.selectionStart; render(); const i=document.getElementById("lq"); i.focus(); i.setSelectionRange(pos,pos); }
+  for(const id of ["q","lq"]) if(e.target.id===id){
+    ui[id] = e.target.value; const pos=e.target.selectionStart; render();
+    const i=document.getElementById(id); i.focus(); i.setSelectionRange(pos,pos);
+  }
 });
 document.addEventListener("change", e => {
   if(e.target.id!=="impFile" || !e.target.files[0]) return;
@@ -560,19 +819,21 @@ document.addEventListener("change", e => {
       const d = JSON.parse(rd.result);
       if(!d || !Array.isArray(d.racks)) throw new Error("Neplatný súbor zálohy");
       if(!confirm(`Import: ${d.racks.length} rackov, ${(d.devices||[]).length} zariadení, ${(d.links||[]).length} prepojení.\nAktuálne dáta sa NAHRADIA. Pokračovať?`)) return;
-      db = fix(d); ui.rackId=null; ui.linkFrom=null; save(); render(); toast("Import hotový");
+      db = fix(d); ui.rackId=null; ui.linkFrom=null; ui.vt={}; save(); render(); toast("Import hotový");
     }catch(err){ alert("Import zlyhal: "+err.message); }
   };
   rd.readAsText(e.target.files[0]); e.target.value="";
 });
-document.addEventListener("keydown", e => { if(e.key==="Escape"){ if($modal.innerHTML) closeSheet(); else if(ui.linkFrom){ui.linkFrom=null;render();} } });
+document.addEventListener("keydown", e => {
+  if(e.key==="Escape"){ if($modal.innerHTML) closeSheet(); else if(ui.linkFrom){ui.linkFrom=null;render();} }
+});
 
 /* ================= EXPORT ================= */
 async function download(name, text, mime){
   const blob = new Blob([text], {type:mime});
-  const file = new File([blob], name, {type:mime});
-  if(navigator.canShare && navigator.canShare({files:[file]}) && /Android|iPhone|iPad/i.test(navigator.userAgent)){
-    try{ await navigator.share({files:[file], title:name}); return; }catch(e){ if(e.name==="AbortError") return; }
+  if(/Android|iPhone|iPad/i.test(navigator.userAgent) && navigator.canShare){
+    const file = new File([blob], name, {type:mime});
+    if(navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file], title:name}); return; }catch(e){ if(e.name==="AbortError") return; } }
   }
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
@@ -592,8 +853,6 @@ function exportCsv(){
 
 /* ================= MISC ================= */
 let tT; function toast(t){ let el=document.querySelector(".toast"); if(!el){el=document.createElement("div");el.className="toast";document.body.appendChild(el);} el.textContent=t; clearTimeout(tT); tT=setTimeout(()=>el.remove(),2200); }
-
-// app icon (generated) for home screen
 (function icon(){
   try{
     const c=document.createElement("canvas"); c.width=c.height=192; const x=c.getContext("2d");
@@ -610,8 +869,6 @@ let tT; function toast(t){ let el=document.querySelector(".toast"); if(!el){el=d
   }catch(e){}
 })();
 if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
-
-ui._last = "racks";
 render();
 </script>
 </body>
